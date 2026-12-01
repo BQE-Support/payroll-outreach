@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EOY Kickoff Campaign</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mute:#667085;--line:#e3e7ee;--track:#e8ecf2;--sent:#4f8ff7;--reply:#2e9e5b;--warn:#c27a10;
+--green:#2e9e5b;--blue:#2f6fdb;--orange:#e8832a;--purple:#8a5bd0;--none:#98a2b3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--card:#1a2029;--ink:#e6eaf0;--mute:#98a2b3;--line:#2a3340;--track:#2a3340;--sent:#6aa3ff;--reply:#43c07a;--warn:#e0a040;
+--green:#43c07a;--blue:#6aa3ff;--orange:#f09a4c;--purple:#a98af0}}
+:root[data-theme="dark"]{--bg:#12161c;--card:#1a2029;--ink:#e6eaf0;--mute:#98a2b3;--line:#2a3340;--track:#2a3340;--sent:#6aa3ff;--reply:#43c07a;--warn:#e0a040;--green:#43c07a;--blue:#6aa3ff;--orange:#f09a4c;--purple:#a98af0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.top h1{font-size:20px;margin:0;flex:1 1 auto}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.sub{color:var(--mute);font-size:12px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--reply);margin-right:6px}
+.dot.stale{background:var(--warn)}.dot.off{background:var(--none)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.hero .pct{font-size:34px;font-weight:700;line-height:1}
+.hero .lbl{color:var(--mute);margin-left:8px}
+.bar{height:22px;background:var(--track);border-radius:11px;overflow:hidden;position:relative;margin:10px 0 6px}
+.bar i{position:absolute;left:0;top:0;bottom:0;display:block}
+.bar .s{background:var(--sent)}.bar .r{background:var(--reply)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:12px}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .n{font-size:24px;font-weight:700}.kpi .t{color:var(--mute);font-size:12px}
+h2{font-size:15px;margin:0 0 10px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:12px}
+.g{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--none);border-radius:12px;padding:12px 14px}
+.g.green{border-top-color:var(--green)}.g.blue{border-top-color:var(--blue)}.g.orange{border-top-color:var(--orange)}.g.purple{border-top-color:var(--purple)}
+.g .nm{font-weight:600;text-transform:capitalize}.g .ow{color:var(--mute);font-size:12px}
+.g .bar{height:10px;margin:8px 0 4px}
+.g.green .bar .s{background:var(--green)}.g.blue .bar .s{background:var(--blue)}.g.orange .bar .s{background:var(--orange)}.g.purple .bar .s{background:var(--purple)}
+table{width:100%;border-collapse:collapse;table-layout:auto}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-word}
+th{color:var(--mute);font-weight:600;font-size:12px}
+td.num,th.num{text-align:right;white-space:nowrap}
+.chip{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;border:1px solid var(--line);white-space:nowrap}
+.chip.ok{color:var(--reply);border-color:var(--reply)}.chip.sent{color:var(--sent);border-color:var(--sent)}.chip.no{color:var(--mute)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--none);margin-right:6px}
+.sw.green{background:var(--green)}.sw.blue{background:var(--blue)}.sw.orange{background:var(--orange)}.sw.purple{background:var(--purple)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.filters button.on{background:var(--ink);color:var(--bg)}
+input[type=search]{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-width:180px;flex:1 1 180px}
+.co{border-bottom:1px solid var(--line);padding:8px 0}
+.co summary{cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.co summary .nm{flex:1 1 220px;font-weight:600}
+.adm{margin:6px 0 0 18px;font-size:13px}
+.adm div{display:flex;gap:10px;flex-wrap:wrap;padding:2px 0}
+.adm .em{flex:1 1 240px;word-break:break-all}
+a{color:var(--sent)}
+#err{display:none;color:#b42318;background:var(--card);border:1px solid #b42318;border-radius:10px;padding:12px;margin-bottom:12px}
+footer{color:var(--mute);font-size:11px;margin:8px 0 24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>EOY Kickoff Campaign</h1>
+    <span class="sub" id="snap"><span class="dot off"></span>Loading</span>
+    <button id="refresh">Refresh</button>
+    <button id="theme">Theme</button>
+  </div>
+  <div id="err"></div>
+
+  <div class="card hero" id="hero">
+    <div><span class="pct" id="pct">0%</span><span class="lbl" id="heroLbl"></span></div>
+    <div class="bar"><i class="s" id="barS" style="width:0"></i><i class="r" id="barR" style="width:0"></i></div>
+    <div class="legend"><span><b style="background:var(--sent)"></b>Contacted in a Zendesk ticket</span><span><b style="background:var(--reply)"></b>Replied</span><span id="finish"></span></div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card"><h2>Email groups</h2><div class="groups" id="groups" style="margin:0"></div><div class="sub" id="unassigned" style="margin-top:8px"></div></div>
+
+  <div class="card"><h2>Agents</h2>
+    <table><thead><tr><th>Agent</th><th>Group</th><th class="num">Tickets</th><th class="num">Today</th><th class="num">Admins reached</th><th class="num">Companies</th><th class="num">Replies</th><th class="num">Median reply (h)</th></tr></thead><tbody id="agents"></tbody></table>
+  </div>
+
+  <div class="card"><h2>Admins contacted per day</h2><div id="days" class="sub"></div></div>
+
+  <div class="card"><h2>Companies</h2>
+    <div class="filters" id="filters"></div>
+    <div id="list"></div>
+  </div>
+  <footer>Contacted means an outbound Zendesk ticket in the Payroll Specialist group where the admin is the requester or is copied. Replied means that admin wrote on the ticket afterwards. Checked from Zendesk by a scheduled job. v1.1</footer>
+</div>
+<script>
+(function(){
+var FN='https://qevavlolbygnjynyikru.supabase.co/functions/v1/payroll-outreach-board';
+var KEY=(location.hash.match(/k=([A-Za-z0-9]+)/)||[])[1]||'';
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var D=null,filt={st:'all',grp:'all',q:''};
+var pct=function(a,b){return b?Math.round(100*a/b):0};
+var fdt=function(s){if(!s)return '';var d=new Date(s);return d.toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
+function theme(){try{var t=localStorage.getItem('po-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}}
+theme();
+$('theme').onclick=function(){var d=document.documentElement,cur=d.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),n=cur==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('po-theme',n)}catch(e){}};
+$('refresh').onclick=load;
+
+function render(){
+  var p=D.progress,c=D.cfg;
+  var cp=pct(p.admins_contacted,p.admins_total),rp=pct(p.admins_replied,p.admins_total);
+  $('pct').textContent=cp+'%';
+  $('heroLbl').textContent=p.admins_contacted+' of '+p.admins_total+' admins contacted, '+p.admins_replied+' replied';
+  $('barS').style.width=(p.admins_total?100*p.admins_contacted/p.admins_total:0)+'%';
+  $('barR').style.width=(p.admins_total?100*p.admins_replied/p.admins_total:0)+'%';
+  var fin='';
+  if(c.done_at)fin='Polling finished ('+esc(c.done_reason)+') '+fdt(c.done_at);
+  else{var fast=new Date()<new Date(c.fast_until);fin=fast?'Checking Zendesk every 5 minutes until tonight, then twice a day':'Checking Zendesk twice a day (about 8:00 and 14:00 Pacific) until every company has replied or Dec 31'}
+  $('finish').textContent=fin;
+  var k=[['Companies fully contacted',p.companies_done+' / '+p.companies_total],['Companies started',p.companies_started+' / '+p.companies_total],['Companies that replied',p.companies_responded+' / '+p.companies_total],['Outreach tickets',p.tickets],['Not contacted yet',(p.admins_total-p.admins_contacted)+' admins']];
+  $('kpis').innerHTML=k.map(function(x){return '<div class="kpi"><div class="n">'+esc(x[1])+'</div><div class="t">'+esc(x[0])+'</div></div>'}).join('');
+  $('groups').innerHTML=D.groups.map(function(g){
+    var has=g.admins>0,w=has?pct(g.contacted,g.admins):pct(g.contacted,p.admins_total);
+    var l1=has?(g.contacted+' of '+g.admins+' admins contacted ('+w+'%), '+g.replied+' replied'):(g.contacted+' admins contacted, '+g.replied+' replied');
+    var l2=has?(g.done+' of '+g.companies+' companies done, '+g.responded+' responded'):(g.companies_reached+' companies reached, '+g.tickets+' tickets sent');
+    return '<div class="g '+esc(g.grp)+'"><div class="nm">'+esc(g.grp)+'</div><div class="ow">'+esc(g.owner)+'</div>'+
+      '<div class="bar"><i class="s" style="width:'+w+'%"></i></div><div class="sub">'+l1+'<br>'+l2+'</div></div>'}).join('');
+  $('unassigned').textContent=D.unassigned>0?'Each card counts what that person has sent. Company assignments to a group are not loaded yet, so totals per group are not shown.':'';
+  var own={};D.groups.forEach(function(g){own[g.owner]=g.grp});
+  $('agents').innerHTML=D.agents.map(function(a){
+    var g=own[a.name];
+    return '<tr><td>'+esc(a.name)+'</td><td>'+(g?'<span class="sw '+g+'"></span>'+esc(g):'')+'</td><td class="num">'+a.tickets+'</td><td class="num">'+a.today+'</td><td class="num">'+a.reached+'</td><td class="num">'+a.companies+'</td><td class="num">'+a.replied+'</td><td class="num">'+(a.med_h==null?'':a.med_h)+'</td></tr>'}).join('');
+  var mx=Math.max.apply(null,D.days.map(function(d){return d.n}).concat([1]));
+  $('days').innerHTML=D.days.length?D.days.map(function(d){return '<div style="display:flex;gap:8px;align-items:center;margin:3px 0"><span style="width:90px">'+esc(d.day)+'</span><span style="height:12px;border-radius:6px;background:var(--sent);width:'+Math.max(2,100*d.n/mx*0.6)+'%"></span><span>'+d.n+'</span></div>'}).join(''):'No outreach yet';
+  renderFilters();renderList();
+  var age=(Date.now()-new Date(c.last_poll||0))/60000;
+  var slow=!c.done_at&&new Date()>=new Date(c.fast_until);
+  $('snap').innerHTML='<span class="dot '+(c.last_error?'off':(age>(slow?600:15)?'stale':''))+'"></span>Zendesk checked '+(c.last_poll?fdt(c.last_poll):'never')+(c.last_error?' (last check failed)':'');
+}
+function renderFilters(){
+  var st=[['all','All'],['none','Not contacted'],['wait','Awaiting reply'],['replied','Replied'],['partial','Partly contacted']];
+  var gr=[['all','All groups']].concat(D.groups.map(function(g){return [g.grp,g.grp]}));
+  $('filters').innerHTML=st.map(function(s){return '<button data-st="'+s[0]+'" class="'+(filt.st===s[0]?'on':'')+'">'+s[1]+'</button>'}).join('')+' '+
+    gr.map(function(s){return '<button data-grp="'+s[0]+'" class="'+(filt.grp===s[0]?'on':'')+'" style="text-transform:capitalize">'+s[1]+'</button>'}).join('')+
+    '<input type="search" id="q" placeholder="Search company or email" value="'+esc(filt.q)+'">';
+  Array.prototype.forEach.call($('filters').querySelectorAll('button'),function(b){b.onclick=function(){if(b.dataset.st)filt.st=b.dataset.st;if(b.dataset.grp)filt.grp=b.dataset.grp;renderFilters();renderList()}});
+  $('q').oninput=function(){filt.q=this.value;renderList();var q=$('q');q.focus();q.setSelectionRange(q.value.length,q.value.length)};
+}
+function renderList(){
+  var q=filt.q.toLowerCase();
+  var rows=D.companies.filter(function(c){
+    if(filt.grp!=='all'&&c.grp!==filt.grp)return false;
+    if(filt.st==='none'&&c.sent>0)return false;
+    if(filt.st==='partial'&&!(c.sent>0&&c.sent<c.n))return false;
+    if(filt.st==='wait'&&!(c.sent>0&&c.replied===0))return false;
+    if(filt.st==='replied'&&c.replied===0)return false;
+    if(q&&c.company.toLowerCase().indexOf(q)<0&&!c.admins.some(function(a){return a.email.toLowerCase().indexOf(q)>=0}))return false;
+    return true});
+  var open={};Array.prototype.forEach.call($('list').querySelectorAll('details[open]'),function(d){open[d.dataset.c]=1});
+  $('list').innerHTML=rows.length?rows.map(function(c){
+    var chip=c.replied>0?'<span class="chip ok">replied</span>':c.sent===c.n?'<span class="chip sent">all contacted</span>':c.sent>0?'<span class="chip sent">'+c.sent+' of '+c.n+' contacted</span>':'<span class="chip no">not contacted</span>';
+    return '<details class="co" data-c="'+esc(c.company)+'"'+(open[c.company]?' open':'')+'><summary><span class="sw '+esc(c.grp||'')+'"></span><span class="nm">'+esc(c.company)+'</span>'+chip+'<span class="sub">'+c.sent+'/'+c.n+' admins</span></summary><div class="adm">'+
+      c.admins.map(function(a){
+        var s=a.replied?'<span class="chip ok">replied '+fdt(a.replied)+'</span>':a.ticket?'<span class="chip sent">contacted '+fdt(a.sent)+'</span>':'<span class="chip no">not contacted</span>';
+        return '<div><span class="em">'+esc(a.email)+'</span>'+s+(a.ticket?'<span class="sub">ticket '+a.ticket+' by '+esc(a.by||'')+'</span>':'')+'</div>'}).join('')+'</div></details>'}).join(''):'<div class="sub">No companies match.</div>';
+}
+function load(){
+  if(!KEY){showErr('This link is missing its key. Ask for the full link.');return}
+  fetch(FN,{headers:{'x-view-token':KEY}}).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})}).then(function(x){
+    if(!x.ok){showErr(x.j.error||'Could not load.');return}
+    $('err').style.display='none';D=x.j;render()}).catch(function(e){showErr('Could not load: '+e)});
+}
+function showErr(m){var e=$('err');e.textContent=m;e.style.display='block'}
+load();
+setInterval(function(){if(!document.hidden)load()},60000);
+})();
+</script>
+</body>
+</html>
