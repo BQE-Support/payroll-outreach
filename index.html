@@ -90,7 +90,7 @@ footer{color:var(--mute);font-size:11px;margin:8px 0 24px}
     <div class="filters" id="filters"></div>
     <div id="list"></div>
   </div>
-  <footer>Contacted means an outbound Zendesk ticket in the Payroll Specialist group where the admin is the requester or is copied. Replied means that admin wrote on the ticket afterwards. Checked from Zendesk by a scheduled job. v1.1</footer>
+  <footer>Contacted means an outbound Zendesk ticket in the Payroll Specialist group where the admin is the requester or is copied. Replied means that admin wrote on the ticket afterwards. Checked from Zendesk by a scheduled job. v1.2</footer>
 </div>
 <script>
 (function(){
@@ -127,7 +127,7 @@ function render(){
       '<div class="bar"><i class="s" style="width:'+w+'%"></i></div><div class="sub">'+l1+'<br>'+l2+'</div></div>'}).join('');
   $('unassigned').textContent=D.unassigned>0?'Each card counts what that person has sent. Company assignments to a group are not loaded yet, so totals per group are not shown.':'';
   var own={};D.groups.forEach(function(g){own[g.owner]=g.grp});
-  $('agents').innerHTML=D.agents.map(function(a){
+  $('agents').innerHTML=D.agents.filter(function(a){return own[a.name]}).map(function(a){
     var g=own[a.name];
     return '<tr><td>'+esc(a.name)+'</td><td>'+(g?'<span class="sw '+g+'"></span>'+esc(g):'')+'</td><td class="num">'+a.tickets+'</td><td class="num">'+a.today+'</td><td class="num">'+a.reached+'</td><td class="num">'+a.companies+'</td><td class="num">'+a.replied+'</td><td class="num">'+(a.med_h==null?'':a.med_h)+'</td></tr>'}).join('');
   var mx=Math.max.apply(null,D.days.map(function(d){return d.n}).concat([1]));
