@@ -88,7 +88,7 @@ footer{color:var(--mute);font-size:11px;margin:8px 0 24px}
     <div class="filters" id="filters"></div>
     <div id="list"></div>
   </div>
-  <footer>Contacted means an outbound Zendesk ticket in the Payroll Specialist group where the admin is the requester or is copied. Replied means that admin wrote on the ticket afterwards. Checked from Zendesk by a scheduled job. v1.3</footer>
+  <footer>Contacted means an outbound Zendesk ticket in the Payroll Specialist group where the admin is the requester or is copied. Replied means that admin wrote on the ticket afterwards. Checked from Zendesk by a scheduled job. v1.4</footer>
 </div>
 <script>
 (function(){
@@ -158,7 +158,7 @@ function renderList(){
     return '<details class="co" data-c="'+esc(c.company)+'"'+(open[c.company]?' open':'')+'><summary><span class="sw '+esc(c.grp||'')+'"></span><span class="nm">'+esc(c.company)+'</span>'+chip+'<span class="sub">'+c.sent+'/'+c.n+' admins</span></summary><div class="adm">'+
       c.admins.map(function(a){
         var s=a.replied?'<span class="chip ok">replied '+fdt(a.replied)+'</span>':a.ticket?'<span class="chip sent">contacted '+fdt(a.sent)+'</span>':'<span class="chip no">not contacted</span>';
-        return '<div><span class="em">'+esc(a.email)+'</span>'+s+(a.ticket?'<span class="sub">ticket '+a.ticket+' by '+esc(a.by||'')+'</span>':'')+'</div>'}).join('')+'</div></details>'}).join(''):'<div class="sub">No companies match.</div>';
+        return '<div><span class="em">'+esc(a.email)+'</span>'+s+(a.ticket?'<span class="sub"><a href="https://bqe.zendesk.com/agent/tickets/'+a.ticket+'" target="_blank" rel="noopener">ticket '+a.ticket+'</a> by '+esc(a.by||'')+'</span>':'')+'</div>'}).join('')+'</div></details>'}).join(''):'<div class="sub">No companies match.</div>';
 }
 function load(){
   if(!KEY){showErr('This link is missing its key. Ask for the full link.');return}
