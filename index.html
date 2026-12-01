@@ -88,7 +88,7 @@ footer{color:var(--mute);font-size:11px;margin:8px 0 24px}
     <div class="filters" id="filters"></div>
     <div id="list"></div>
   </div>
-  <footer>Contacted means an outbound Zendesk ticket in the Payroll Specialist group where the admin is the requester or is copied. Replied means that admin wrote on the ticket afterwards. Checked from Zendesk by a scheduled job. v1.5</footer>
+  <footer>Contacted means an outbound Zendesk ticket in the Payroll Specialist group where the admin is the requester or is copied. Replied means that admin wrote on the ticket afterwards. Checked from Zendesk by a scheduled job. v1.6</footer>
 </div>
 <script>
 (function(){
@@ -113,7 +113,7 @@ function render(){
   $('barR').style.width=(p.admins_total?100*p.admins_replied/p.admins_total:0)+'%';
   var fin='';
   if(c.done_at)fin='Polling finished ('+esc(c.done_reason)+') '+fdt(c.done_at);
-  else{var fast=new Date()<new Date(c.fast_until);fin=fast?'Checking Zendesk every 30 seconds until the end of shift today (4 pm Pacific), then twice a day':'Checking Zendesk twice a day (about 8:00 and 14:00 Pacific) until every company has replied or Dec 31'}
+  else{var fast=new Date()<new Date(c.fast_until);fin=fast?'Checking Zendesk every 30 seconds until the 6 pm Pacific today, then twice a day':'Checking Zendesk twice a day (about 8:00 and 14:00 Pacific) until every company has replied or Dec 31'}
   $('finish').textContent=fin;
   var k=[['Companies fully contacted',p.companies_done+' / '+p.companies_total],['Companies started',p.companies_started+' / '+p.companies_total],['Companies that replied',p.companies_responded+' / '+p.companies_total],['Outreach tickets',p.tickets],['Not contacted yet',(p.admins_total-p.admins_contacted)+' admins']];
   $('kpis').innerHTML=k.map(function(x){return '<div class="kpi"><div class="n">'+esc(x[1])+'</div><div class="t">'+esc(x[0])+'</div></div>'}).join('');
