@@ -84,13 +84,11 @@ footer{color:var(--mute);font-size:11px;margin:8px 0 24px}
     <table><thead><tr><th>Agent</th><th>Group</th><th class="num">Tickets</th><th class="num">Today</th><th class="num">Admins reached</th><th class="num">Companies</th><th class="num">Replies</th><th class="num">Median reply (h)</th></tr></thead><tbody id="agents"></tbody></table>
   </div>
 
-  <div class="card"><h2>Admins contacted per day</h2><div id="days" class="sub"></div></div>
-
   <div class="card"><h2>Companies</h2>
     <div class="filters" id="filters"></div>
     <div id="list"></div>
   </div>
-  <footer>Contacted means an outbound Zendesk ticket in the Payroll Specialist group where the admin is the requester or is copied. Replied means that admin wrote on the ticket afterwards. Checked from Zendesk by a scheduled job. v1.2</footer>
+  <footer>Contacted means an outbound Zendesk ticket in the Payroll Specialist group where the admin is the requester or is copied. Replied means that admin wrote on the ticket afterwards. Checked from Zendesk by a scheduled job. v1.3</footer>
 </div>
 <script>
 (function(){
@@ -130,8 +128,6 @@ function render(){
   $('agents').innerHTML=D.agents.filter(function(a){return own[a.name]}).map(function(a){
     var g=own[a.name];
     return '<tr><td>'+esc(a.name)+'</td><td>'+(g?'<span class="sw '+g+'"></span>'+esc(g):'')+'</td><td class="num">'+a.tickets+'</td><td class="num">'+a.today+'</td><td class="num">'+a.reached+'</td><td class="num">'+a.companies+'</td><td class="num">'+a.replied+'</td><td class="num">'+(a.med_h==null?'':a.med_h)+'</td></tr>'}).join('');
-  var mx=Math.max.apply(null,D.days.map(function(d){return d.n}).concat([1]));
-  $('days').innerHTML=D.days.length?D.days.map(function(d){return '<div style="display:flex;gap:8px;align-items:center;margin:3px 0"><span style="width:90px">'+esc(d.day)+'</span><span style="height:12px;border-radius:6px;background:var(--sent);width:'+Math.max(2,100*d.n/mx*0.6)+'%"></span><span>'+d.n+'</span></div>'}).join(''):'No outreach yet';
   renderFilters();renderList();
   var age=(Date.now()-new Date(c.last_poll||0))/60000;
   var slow=!c.done_at&&new Date()>=new Date(c.fast_until);
